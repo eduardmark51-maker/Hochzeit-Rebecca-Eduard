@@ -79,7 +79,13 @@ export default {
     headers
   });
 }
-
+if (url.pathname === "/test") {
+  return new Response("Der Worker funktioniert!", {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8"
+    }
+  });
+}
 if (url.pathname === "/" || url.pathname === "/index.html") {
   const asset = await env.ASSETS.fetch(
     new Request(new URL("/index.html", request.url), request)
