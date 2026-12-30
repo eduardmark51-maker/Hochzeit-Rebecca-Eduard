@@ -18,32 +18,578 @@
 
 :root {
 
-  --ink:#46513b;
+  --ink: #46513b;
 
-  --sage:#78866c;
+  --sage: #78866c;
 
 }
 
-* { box-sizing:border-box; }
+* {
+
+  box-sizing: border-box;
+
+}
 
 body {
 
-  margin:0;
+  margin: 0;
 
-  color:var(--ink);
+  color: var(--ink);
 
-  font-family:'DM Sans',sans-serif;
+  font-family: 'DM Sans', sans-serif;
 
-  background:linear-gradient(180deg,#f7b98f 0%,#f8d4b8 24%,#f8eee0 57%,#dfe8d2 100%);
+  background: linear-gradient(
 
-  min-height:100vh;
+    180deg,
+
+    #f7b98f 0%,
+
+    #f8d4b8 24%,
+
+    #f8eee0 57%,
+
+    #dfe8d2 100%
+
+  );
+
+  min-height: 100vh;
 
 }
 
 main {
 
-  max-width:760px;
+  max-width: 760px;
 
-  margin:auto;
+  margin: auto;
 
-  padding:28px 20px 
+  padding: 28px 20px 70px;
+
+}
+
+.hero {
+
+  text-align: center;
+
+  padding: 38px 12px 20px;
+
+}
+
+.eyebrow {
+
+  letter-spacing: .28em;
+
+  text-transform: uppercase;
+
+  font-size: 11px;
+
+}
+
+.names {
+
+  font: italic clamp(44px, 9vw, 76px)/1.08 'Playfair Display', serif;
+
+  margin: 20px 0 12px;
+
+}
+
+.date {
+
+  font: 24px 'Playfair Display', serif;
+
+  letter-spacing: .18em;
+
+}
+
+.intro {
+
+  font: 17px/1.8 'Playfair Display', serif;
+
+  max-width: 560px;
+
+  margin: 26px auto 0;
+
+}
+
+.photo {
+
+  margin: 30px auto 34px;
+
+  max-width: 590px;
+
+  height: 340px;
+
+  border-radius: 48% 48% 18px 18px / 22% 22% 18px 18px;
+
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #e8b18f, #f7e8d2 55%, #aebd9d);
+
+  box-shadow: 0 18px 50px #66543b20;
+
+}
+
+.photo img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+.card {
+
+  background: #fffaf0d9;
+
+  border: 1px solid #fff9;
+
+  border-radius: 22px;
+
+  padding: 28px;
+
+  box-shadow: 0 14px 40px #66543b12;
+
+  backdrop-filter: blur(8px);
+
+}
+
+h2 {
+
+  font: 30px 'Playfair Display', serif;
+
+  text-align: center;
+
+  margin: 0 0 8px;
+
+}
+
+.muted {
+
+  text-align: center;
+
+  color: #68725e;
+
+  line-height: 1.6;
+
+  margin: 0 0 24px;
+
+}
+
+label {
+
+  display: block;
+
+  font-size: 13px;
+
+  margin: 16px 0 7px;
+
+}
+
+input {
+
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 1px solid #d6d7c8;
+
+  border-radius: 12px;
+
+  background: #fffefa;
+
+  font: 16px 'DM Sans', sans-serif;
+
+  color: var(--ink);
+
+}
+
+.choices {
+
+  display: flex;
+
+  gap: 12px;
+
+  margin: 10px 0;
+
+}
+
+.choice {
+
+  flex: 1;
+
+  padding: 13px;
+
+  border: 1px solid #cbd1bf;
+
+  border-radius: 12px;
+
+  background: #fffefa;
+
+  color: var(--ink);
+
+  font: 500 15px 'DM Sans', sans-serif;
+
+  cursor: pointer;
+
+}
+
+.choice[aria-pressed="true"] {
+
+  background: #e5eadc;
+
+  border-color: #78866c;
+
+  box-shadow: inset 0 0 0 1px #78866c;
+
+}
+
+button.submit {
+
+  width: 100%;
+
+  margin-top: 22px;
+
+  padding: 15px;
+
+  border: 0;
+
+  border-radius: 999px;
+
+  background: #59684c;
+
+  color: white;
+
+  font: 600 15px 'DM Sans', sans-serif;
+
+  cursor: pointer;
+
+}
+
+button:disabled {
+
+  opacity: .6;
+
+  cursor: wait;
+
+}
+
+#status {
+
+  min-height: 24px;
+
+  text-align: center;
+
+  margin-top: 14px;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+}
+
+.footer {
+
+  text-align: center;
+
+  margin: 30px 0 0;
+
+  font: italic 18px 'Playfair Display', serif;
+
+}
+
+@media(max-width: 520px) {
+
+  .photo {
+
+    height: 260px;
+
+  }
+
+  .card {
+
+    padding: 22px 18px;
+
+  }
+
+  .choices {
+
+    flex-direction: column;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header class="hero">
+
+  <div class="eyebrow">Ein besonderer Tag</div>
+
+  <div class="names">Rebecca &amp; Eduard</div>
+
+  <div class="date">26 · 06 · 2027</div>
+
+  <p class="intro">
+
+    Wir freuen uns riesig, diesen besonderen Tag mit euch zu feiern.
+
+    Bitte gebt uns bis zum <strong>28. Februar 2027</strong> Bescheid,
+
+    ob ihr dabei seid – und verratet uns gern euren Musikwunsch.
+
+  </p>
+
+</header>
+
+<div class="photo">
+
+  <img
+
+    src="/hochzeitsfoto.jpg"
+
+    alt="Rebecca und Eduard"
+
+    onerror="this.style.display='none'"
+
+  >
+
+</div>
+
+<section class="card">
+
+  <h2>Seid ihr dabei?</h2>
+
+  <p class="muted">
+
+    Wir freuen uns auf eure Rückmeldung.
+
+  </p>
+
+  <form id="rsvp">
+
+    <label for="name">Euer Name</label>
+
+    <input
+
+      id="name"
+
+      name="name"
+
+      maxlength="100"
+
+      autocomplete="name"
+
+      required
+
+      placeholder="Vor- und Nachname"
+
+    >
+
+    <div class="choices">
+
+      <button
+
+        class="choice"
+
+        type="button"
+
+        data-value="yes"
+
+        aria-pressed="true"
+
+      >
+
+        Ja, ich bin dabei ♥
+
+      </button>
+
+      <button
+
+        class="choice"
+
+        type="button"
+
+        data-value="no"
+
+        aria-pressed="false"
+
+      >
+
+        Leider kann ich nicht kommen
+
+      </button>
+
+    </div>
+
+    <label for="songTitle">Musikwunsch – Titel</label>
+
+    <input
+
+      id="songTitle"
+
+      maxlength="120"
+
+      placeholder="Wie heißt das Lied?"
+
+    >
+
+    <label for="songArtist">Interpret / Künstler</label>
+
+    <input
+
+      id="songArtist"
+
+      maxlength="120"
+
+      placeholder="Wer singt das Lied?"
+
+    >
+
+    <button class="submit" type="submit">
+
+      Rückmeldung senden
+
+    </button>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+  </form>
+
+</section>
+
+<p class="footer">
+
+  Wir freuen uns auf euch. ♡
+
+</p>
+
+</main>
+
+<script>
+
+let attending = true;
+
+const choices = document.querySelectorAll(".choice");
+
+choices.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    attending = button.dataset.value === "yes";
+
+    choices.forEach(item => {
+
+      item.setAttribute(
+
+        "aria-pressed",
+
+        String(item === button)
+
+      );
+
+    });
+
+  });
+
+});
+
+document.querySelector("#rsvp").addEventListener("submit", async event => {
+
+  event.preventDefault();
+
+  const form = event.target;
+
+  const status = document.querySelector("#status");
+
+  const submitButton = form.querySelector(".submit");
+
+  status.textContent = "Wird gesendet …";
+
+  submitButton.disabled = true;
+
+  try {
+
+    const response = await fetch("/api/rsvp", {
+
+      method: "POST",
+
+      headers: {
+
+        "content-type": "application/json"
+
+      },
+
+      body: JSON.stringify({
+
+        name: document.querySelector("#name").value,
+
+        attending: attending,
+
+        songTitle: document.querySelector("#songTitle").value,
+
+        songArtist: document.querySelector("#songArtist").value
+
+      })
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+      throw new Error(
+
+        result.error || "Senden fehlgeschlagen."
+
+      );
+
+    }
+
+    form.reset();
+
+    attending = true;
+
+    choices.forEach(button => {
+
+      button.setAttribute(
+
+        "aria-pressed",
+
+        String(button.dataset.value === "yes")
+
+      );
+
+    });
+
+    status.textContent =
+
+      "Vielen Dank! Eure Rückmeldung ist angekommen. ♡";
+
+  } catch (error) {
+
+    status.textContent =
+
+      error.message + " Bitte versucht es erneut.";
+
+  } finally {
+
+    submitButton.disabled = false;
+
+  }
+
+});
+
+</script>
+
+</body>
+
+</html>
