@@ -67,7 +67,32 @@ export default {
       const {results} = await env.DB.prepare("SELECT id,name,attending,song_title,song_artist,created_at FROM rsvps ORDER BY created_at DESC, id DESC").all();
       return json({results});
     }
-    if (url.pathname === "/admin") return env.ASSETS.fetch(new Request(new URL("/admin.html", request.url), request));
-    return env.ASSETS.fetch(request);
+    if (url.pathname === "/admin" || url.pathname === "/admin.html") {
+  const asset = await env.ASSETS.fetch(
+    new Request(new URL("/admin.html", request.url), request)
+  );
+  const headers = new Headers(asset.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.delete("Content-Disposition");
+  return new Response(asset.body, {
+    status: asset.status,
+    headers
+  });
+}
+
+if (url.pathname === "/" || url.pathname === "/index.html") {
+  const asset = await env.ASSETS.fetch(
+    new Request(new URL("/index.html", request.url), request)
+  );
+  const headers = new Headers(asset.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.delete("Content-Disposition");
+  return new Response(asset.body, {
+    status: asset.status,
+    headers
+  });
+}
+
+return env.ASSETS.fetch(request);
   }
 };
