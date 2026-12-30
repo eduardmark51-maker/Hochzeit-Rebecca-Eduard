@@ -8,5 +8,5 @@ binding = "ASSETS"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "hochzeit-rueckmeldungen"
+database_name = "hochzeit-rsvp"
 database_id = "1fd42d00-fd19-4a4f-85fb-b4dea1f2158b"
