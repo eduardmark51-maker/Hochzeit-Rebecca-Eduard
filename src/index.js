@@ -82,7 +82,7 @@ export default {
 if (url.pathname === "/test") {
   return new Response("Der Worker funktioniert!", {
     headers: {
-      "Content-Type": "text/plain; charset=utf-8"
+      "Content-Type": "text/html; charset=utf-8"
     }
   });
 }
